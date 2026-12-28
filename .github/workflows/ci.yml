@@ -1,0 +1,42 @@
+# Checks the themes and packs the VS Code extension, on every pull request and
+# every push to main. The release workflow runs it too, for the tagged commit.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # The one check that main requires. A job added beside it has to be waited
+  # for here, or a pull request can be merged while that job fails.
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check the version
+        run: node scripts/version.js
+      - name: Check the VS Code themes
+        run: node packages/vscode/scripts/validate-theme-coverage.js
+      - name: Check the Zed themes
+        run: node packages/zed/scripts/check-theme.mjs
+      # Packs the themes as they are committed. build-full-themes.js would put
+      # the code colours of 1.0.0 back.
+      - name: Pack the VS Code extension
+        working-directory: packages/vscode
+        run: npx --yes @vscode/vsce@4.1.1 package --out ../../vaporsoft-themes.vsix
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vaporsoft-vscode-vsix
+          path: vaporsoft-themes.vsix
+          if-no-files-found: error

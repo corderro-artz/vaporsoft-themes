@@ -70,16 +70,8 @@ function readJson(filePath) {
 	return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
-function stableStringify(value) {
-	if (value === null || typeof value !== "object") {
-		return JSON.stringify(value);
-	}
-	if (Array.isArray(value)) {
-		return `[${value.map(stableStringify).join(",")}]`;
-	}
-	const keys = Object.keys(value).sort();
-	const entries = keys.map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`);
-	return `{${entries.join(",")}}`;
+function scopesOf(token) {
+	return [].concat(token.scope || []).flatMap((scope) => scope.split(",")).map((scope) => scope.trim()).filter(Boolean);
 }
 
 function ensure(condition, message, errors) {
@@ -103,16 +95,10 @@ function validateTheme({ label, theme, baseColors, baseTokenColors, baseSemantic
 	ensure(Array.isArray(theme.tokenColors), `${label}: tokenColors is missing or not an array`, errors);
 	ensure(themeTokens.length >= baseTokens.length, `${label}: tokenColors length ${themeTokens.length} < ${baseTokens.length}`, errors);
 
-	if (baseTokens.length && themeTokens.length) {
-		const themeTokenSet = new Set(themeTokens.map(stableStringify));
-		let missingTokenCount = 0;
-		for (const token of baseTokens) {
-			if (!themeTokenSet.has(stableStringify(token))) {
-				missingTokenCount += 1;
-			}
-		}
-		ensure(!missingTokenCount, `${label}: missing ${missingTokenCount} base token entries`, errors);
-	}
+	// The colours are the theme's own, so only what a rule applies to has to match.
+	const covered = new Set(themeTokens.flatMap(scopesOf));
+	const missingScopes = baseTokens.flatMap(scopesOf).filter((scope) => !covered.has(scope));
+	ensure(!missingScopes.length, `${label}: no token colour for ${missingScopes.join(", ")}`, errors);
 
 	const baseSemantic = baseSemanticTokens || {};
 	const themeSemantic = theme.semanticTokenColors || {};

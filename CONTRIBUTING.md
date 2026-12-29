@@ -1,26 +1,17 @@
 # Contributing
 
-## Quick start
+## Change a theme
 
-1. Install Node.js (LTS).
-2. Go to the VS Code package:
-  - `cd packages\vscode`
-3. Rebuild themes:
-  - PowerShell: `node .\scripts\build-full-themes.js`
+1. Install Node.js 18 or later. Nothing else is needed.
+2. Change the sources, not the files in `themes/`: see `packages/vscode/scripts/README.md`. The map for Zed is `packages/zed/scripts/zed-map.mjs`.
+3. Take every colour from the design system. A theme has none of its own, and the checks fail on one.
+4. Build both packages with the commands in `README.md`. The checks run with the build and name anything that is missing or hard to read.
+5. Commit the built themes too. CI builds them again and fails if they differ.
 
-## Debugging
+## Try it
 
-- Press F5 to launch the Extension Development Host. If prompted, create a launch configuration and choose VS Code Extension Development.
-
-## Packaging
-
-- Build a VSIX:
-  - `cmd /c "npx @vscode/vsce package"`
-
-## Notes
-
-- Theme outputs live in `packages/vscode/themes/`.
-- Base reference themes are in `packages/vscode/themes/base/` and are used by the build script.
+- VS Code: open `packages/vscode` and press F5, or pack it with `npx @vscode/vsce package` and install the `.vsix`.
+- Zed: run `zed: install dev extension` and pick `packages/zed`.
 
 ## Branches and commits
 
@@ -44,7 +35,7 @@
 - The owner decides when there is a release. Nobody tags or releases without their word.
 - A tag is `v` and the version: `v1.0.0`. There is one for each version, on a commit of `main` that has that version. There are no other tags, also not for documentation or milestones.
 - Each tag has one GitHub release with the tag as its title. It is a prerelease if the version has a label.
-- Tag the commit on `main` and push the tag. `release.yml` then checks the themes and the tag, publishes the extension and makes the release. It stops before publishing if the tag isn't the version of the project files, or isn't on `main`.
+- Tag the commit on `main` and push the tag. `release.yml` then checks the themes and the tag, publishes the extension to the VS Code Marketplace and makes the release. It stops before publishing if the tag isn't the version of the project files, or isn't on `main`.
 - Never use `--no-verify` to get round a hook.
 - A published tag is never moved, renamed or deleted, and a release is never deleted.
 
@@ -57,7 +48,7 @@ GitHub enforces these rules. `.github/rulesets/` has them, one file each:
 - **version-tags-kept.json:** a tag that starts with `v` can be made, but nobody can change or delete it, the owner included.
 - **version-tags-only.json:** a tag whose name isn't a version can't be made. The file lists every form a version can have, up to `v99.999.999` with labels up to `.99`.
 
-`ci` is the one job of `ci.yml`: the version, the VS Code and Zed themes, and whether the extension packs.
+`ci` is the one job of `ci.yml`: the version, the VS Code and Zed themes, whether the committed themes are what the build makes, and whether the extension packs.
 
 Releases are immutable too: the files and the tag of a published release can't be changed. This counts for releases made after it was turned on. GitHub still lets an admin delete a release, so that part is a rule for people.
 

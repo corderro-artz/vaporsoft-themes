@@ -1,8 +1,8 @@
 {
 	"name": "vaporsoft-themes",
 	"displayName": "Vaporsoft Themes",
-	"description": "Vaporsoft theme set with light, dark, and high contrast variants inspired by the Vaporsoft brand palette.",
-	"version": "1.0.0",
+	"description": "The Vaporsoft design system for VS Code: light and dark, each also flat and high contrast, and a pure black OLED.",
+	"version": "1.1.0",
 	"publisher": "vaporsoft",
 	"author": "Corderro Artz (corderro-artz)",
 	"company": "Vaporsoft",
@@ -19,17 +19,23 @@
 		"vaporsoft",
 		"light",
 		"dark",
-		"high contrast"
+		"high contrast",
+		"oled"
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/corderro-artz/themes"
+		"url": "https://github.com/corderro-artz/vaporsoft-themes",
+		"directory": "packages/vscode"
 	},
-	"homepage": "https://github.com/corderro-artz/themes",
+	"homepage": "https://github.com/corderro-artz/vaporsoft-themes",
 	"bugs": {
-		"url": "https://github.com/corderro-artz/themes/issues"
+		"url": "https://github.com/corderro-artz/vaporsoft-themes/issues"
 	},
 	"icon": "assets/vaporsoft-logo.png",
+	"galleryBanner": {
+		"color": "#050608",
+		"theme": "dark"
+	},
 	"contributes": {
 		"themes": [
 			{
@@ -61,6 +67,11 @@
 				"label": "Vaporsoft Dark Flat",
 				"uiTheme": "vs-dark",
 				"path": "./themes/vaporsoft-dark-flat.json"
+			},
+			{
+				"label": "Vaporsoft OLED",
+				"uiTheme": "vs-dark",
+				"path": "./themes/vaporsoft-oled.json"
 			}
 		]
 	}

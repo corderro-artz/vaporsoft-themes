@@ -1,13 +1,15 @@
 # Vaporsoft for Zed
 
-Vaporsoft Dark and Vaporsoft Light, built only from [`palette.json`](../../palette.json). Carmine `#a11f31` is the only accent.
+Vaporsoft Dark and Vaporsoft Light, in the colours of the [Vaporsoft design system](https://github.com/vaporsoft-dev/design-system).
 
 ```
 packages/zed/
-  extension.toml          Zed extension manifest
-  LICENSE                 MIT
-  themes/vaporsoft.json   Theme family (Dark + Light), commented JSONC
-  scripts/check-theme.mjs Validator: palette fidelity, key coverage, contrast
+  extension.toml           Zed extension manifest
+  LICENSE                  MIT
+  themes/vaporsoft.json    Both themes. Built, do not edit
+  scripts/zed-map.mjs      A role for every key and syntax capture
+  scripts/build-theme.mjs  Builds the themes
+  scripts/check-theme.mjs  Fails on a missing or unknown key, a colour that is not in the design system, and text that is hard to read
 ```
 
 ## Install
@@ -33,25 +35,15 @@ Then select the themes in `settings.json`:
 }
 ```
 
-## Design rules
-
-- **Palette only.** Every colour is a palette value, with an alpha suffix where needed. Retired values and atmosphere stops are rejected.
-- **Carmine for strokes, never dark-theme text.** Carmine on ink is about 2.6:1. Dark text uses the ramp **tints**. Light text uses carmine and the ramp **shades**.
-- **One hue.** Hierarchy comes from ramp position, alpha and font style. The exception is `#2ea44f` (`functional.live`), used only for success and added signals.
-- **Alpha steps** follow the palette's `muted` and `line` values. Extra steps are listed in the header of `themes/vaporsoft.json`.
-
-## Coverage
-
-Each theme sets all 190 UI and status keys in Zed's theme schema, plus 8 players, 6 accents, and every documented syntax capture. This includes minimap, vim/helix, debugger, diff hunks, version control, and all 24 ANSI terminal colours. `scripts/check-theme.mjs` enforces this and fails on a missing or unknown key.
-
-## Validate
+## Build
 
 ```sh
+node scripts/build-theme.mjs
 node scripts/check-theme.mjs
 ```
 
-It needs Node 18 or later and no dependencies. Run it after editing the theme or `palette.json`.
+It needs Node 18 or later and no dependencies. `scripts/reference/zed-keys.json` lists the 186 theme keys and 121 syntax captures of Zed's own source; every one has a colour.
 
-## Before publishing
+## Publishing
 
-`extension.toml` already points at this repo and `LICENSE` (MIT) is included, which the Zed registry requires. The extension lives in a subdirectory of this monorepo, so reference it with `path = "packages/zed"` in the `zed-industries/extensions` submodule entry.
+Zed extensions are published by a pull request to [zed-industries/extensions](https://github.com/zed-industries/extensions), for the first version and for each update. This one lives in a subdirectory, so its entry there needs `path = "packages/zed"`.

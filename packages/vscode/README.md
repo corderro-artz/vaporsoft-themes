@@ -1,39 +1,36 @@
 # Vaporsoft Themes
 
-Vaporsoft theme set with light, dark, and high contrast variants inspired by the Vaporsoft brand palette.
+The [Vaporsoft design system](https://vaporsoft-dev.github.io/design-system/) as a set of VS Code themes: paper, ink and carmine. Light is ink on paper with a blush of carmine in the frame, dark is paper on ink with carmine as its accent.
 
-## Palette
+![Vaporsoft Dark](https://raw.githubusercontent.com/corderro-artz/vaporsoft-themes/main/packages/vscode/assets/preview-dark.png)
 
-- Light: background #f4efe8, text #121318, accent #a11f31
-- Dark: background #07080b, text #f2ede6, accent #a11f31
-- High Contrast Dark: background #000000, text #f2ede6, accent #a11f31
-- High Contrast Light: background #f4efe8, text #121318, accent #a11f31
+![Vaporsoft Light](https://raw.githubusercontent.com/corderro-artz/vaporsoft-themes/main/packages/vscode/assets/preview-light.png)
 
-## Variants
+## Themes
 
-- Standard: classic borders and layered surfaces.
-- Flat: reduced borders with flatter surfaces for a minimal look.
+- **Vaporsoft Light** and **Vaporsoft Dark**
+- **Vaporsoft Light Flat** and **Vaporsoft Dark Flat**: one ground, no lines between the areas of the window
+- **Vaporsoft Light High Contrast** and **Vaporsoft Dark High Contrast**: white or black grounds, clear outlines, and text at 7:1 or better. On white, the colours of errors, warnings, new files and the terminal are 5.4:1 or better
+- **Vaporsoft OLED**: Dark on pure black
 
-## Install locally
+Pick one with **Preferences: Color Theme**.
 
-1. Open this folder in VS Code.
-2. Press F5 to launch the Extension Development Host. If prompted, create a launch configuration and choose VS Code Extension Development.
-3. In the new window, run Preferences: Color Theme and pick a Vaporsoft theme.
+## Colours
 
-## Build
+| | Light | Dark |
+| --- | --- | --- |
+| Editor | `#f2ede6` | `#07080b` |
+| Text | `#07080b` | `#f2ede6` |
+| Accent and keywords | `#a11f31` | `#e5566b` |
+| Calls | `#801c2b` | `#d39ea1` |
+| Types | `#641a26` | `#e2c6c3` |
+| Strings | `#3f5674` | `#9fb1c7` |
+| Numbers | `#263a55` | `#c3cddc` |
+| Comments | `#5a687b` | `#7f8ca0` |
+| Warnings | `#b54708` | `#fdb022` |
 
-- Regenerate theme files: `node .\scripts\build-full-themes.js`
-- Validate theme coverage: `node .\scripts\validate-theme-coverage.js`
-- Package VSIX: `cmd /c "npx @vscode/vsce package"`
+Code stands on two ramps of the design system: carmine for the language, what it calls and its types, and cool ink for strings, numbers, names and comments. Yellow is kept for warnings.
 
-## Repo layout
+Every other part of the editor is styled too: nothing is left to the defaults of VS Code. The design system sets code in JetBrains Mono.
 
-- `themes/` contains the published theme JSON files.
-- `themes/base/` holds base reference themes for regeneration.
-- `scripts/` contains build tooling.
-
-## Notes
-
-- High Contrast Dark keeps top-level surfaces at or near true black.
-- Author: Corderro Artz (corderro-artz)
-- Trademark: Vaporsoft
+Made by Corderro Artz. Trademark: Vaporsoft.

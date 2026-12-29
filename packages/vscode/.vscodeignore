@@ -1,6 +1,6 @@
 .vscode/
 scripts/
-themes/base/
+assets/preview-*.png
 node_modules/
 *.vsix
 .gitignore

@@ -26,12 +26,16 @@ jobs:
           node-version: 24
       - name: Check the version
         run: node scripts/version.js
-      - name: Check the VS Code themes
-        run: node packages/vscode/scripts/validate-theme-coverage.js
-      - name: Check the Zed themes
-        run: node packages/zed/scripts/check-theme.mjs
-      # Packs the themes as they are committed. build-full-themes.js would put
-      # the code colours of 1.0.0 back.
+      # Each build also checks its themes: nothing left out, every colour from
+      # the design system, and text that can be read.
+      - name: Build and check the VS Code themes
+        run: node packages/vscode/scripts/build-full-themes.js
+      - name: Build and check the Zed themes
+        run: |
+          node packages/zed/scripts/build-theme.mjs
+          node packages/zed/scripts/check-theme.mjs
+      - name: Check that the committed themes are what the build makes
+        run: git diff --exit-code -- packages
       - name: Pack the VS Code extension
         working-directory: packages/vscode
         run: npx --yes @vscode/vsce@4.1.1 package --out ../../vaporsoft-themes.vsix

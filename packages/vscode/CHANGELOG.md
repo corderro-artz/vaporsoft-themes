@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- **Fixed:** the links to the repository, its issues, the pictures and the design system lead to their new homes. The themes have not changed.
+
 ## 1.1.0
 
 The Vaporsoft design system, in your editor.

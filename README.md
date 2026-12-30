@@ -25,6 +25,6 @@ node packages/zed/scripts/check-theme.mjs
 
 `CONTRIBUTING.md` has the rules for versions, tags and releases. In short: raise the version with its changelog section in the pull request of the change, then tag that commit of `main` with `v<version>` and push the tag. The release workflow does the rest. A version with a label becomes a GitHub pre-release only, because the Marketplace takes none.
 
-Publishing needs a trusted publishing policy, set once on the [Marketplace's publisher page](https://marketplace.visualstudio.com/manage): owner `corderro-artz`, repository `vaporsoft-themes`, workflow `release.yml`, no environment.
+Publishing needs a trusted publishing policy, set once on the [Marketplace's publisher page](https://marketplace.visualstudio.com/manage): owner `vaporsoft-dev`, repository `vaporsoft-themes`, workflow `release.yml`, no environment.
 
 Zed has no publishing from here. Its extensions are added and updated by a pull request to [zed-industries/extensions](https://github.com/zed-industries/extensions), with `path = "packages/zed"`.

@@ -2,7 +2,7 @@
 	"name": "vaporsoft-themes",
 	"displayName": "Vaporsoft Themes",
 	"description": "The Vaporsoft design system for VS Code: light and dark, each also flat and high contrast, and a pure black OLED.",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"publisher": "vaporsoft",
 	"author": "Corderro Artz (corderro-artz)",
 	"company": "Vaporsoft",
@@ -24,12 +24,12 @@
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/corderro-artz/vaporsoft-themes",
+		"url": "https://github.com/vaporsoft-dev/vaporsoft-themes",
 		"directory": "packages/vscode"
 	},
-	"homepage": "https://github.com/corderro-artz/vaporsoft-themes",
+	"homepage": "https://github.com/vaporsoft-dev/vaporsoft-themes",
 	"bugs": {
-		"url": "https://github.com/corderro-artz/vaporsoft-themes/issues"
+		"url": "https://github.com/vaporsoft-dev/vaporsoft-themes/issues"
 	},
 	"icon": "assets/vaporsoft-logo.png",
 	"galleryBanner": {

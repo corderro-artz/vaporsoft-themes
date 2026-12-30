@@ -1,10 +1,10 @@
 # Vaporsoft Themes
 
-The [Vaporsoft design system](https://vaporsoft-dev.github.io/design-system/) as a set of VS Code themes: paper, ink and carmine. Light is ink on paper with a blush of carmine in the frame, dark is paper on ink with carmine as its accent.
+The [Vaporsoft design system](https://www.vaporsoft.dev/design-system/) as a set of VS Code themes: paper, ink and carmine. Light is ink on paper with a blush of carmine in the frame, dark is paper on ink with carmine as its accent.
 
-![Vaporsoft Dark](https://raw.githubusercontent.com/corderro-artz/vaporsoft-themes/main/packages/vscode/assets/preview-dark.png)
+![Vaporsoft Dark](https://raw.githubusercontent.com/vaporsoft-dev/vaporsoft-themes/main/packages/vscode/assets/preview-dark.png)
 
-![Vaporsoft Light](https://raw.githubusercontent.com/corderro-artz/vaporsoft-themes/main/packages/vscode/assets/preview-light.png)
+![Vaporsoft Light](https://raw.githubusercontent.com/vaporsoft-dev/vaporsoft-themes/main/packages/vscode/assets/preview-light.png)
 
 ## Themes
 

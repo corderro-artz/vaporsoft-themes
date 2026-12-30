@@ -55,16 +55,16 @@ Releases are immutable too: the files and the tag of a published release can't b
 The files do nothing by themselves. After changing one, change the rule on GitHub as well. To see what is on:
 
 ```sh
-gh api repos/corderro-artz/vaporsoft-themes/rulesets --jq '.[] | [.id, .name, .enforcement] | @tsv'
-gh api repos/corderro-artz/vaporsoft-themes/immutable-releases --jq .enabled
+gh api repos/vaporsoft-dev/vaporsoft-themes/rulesets --jq '.[] | [.id, .name, .enforcement] | @tsv'
+gh api repos/vaporsoft-dev/vaporsoft-themes/immutable-releases --jq .enabled
 ```
 
 To turn on a rule that is missing, to replace one that is there, and to make releases immutable:
 
 ```sh
-gh api -X POST repos/corderro-artz/vaporsoft-themes/rulesets --input .github/rulesets/<file>
-gh api -X PUT repos/corderro-artz/vaporsoft-themes/rulesets/<id> --input .github/rulesets/<file>
-gh api -X PUT repos/corderro-artz/vaporsoft-themes/immutable-releases
+gh api -X POST repos/vaporsoft-dev/vaporsoft-themes/rulesets --input .github/rulesets/<file>
+gh api -X PUT repos/vaporsoft-dev/vaporsoft-themes/rulesets/<id> --input .github/rulesets/<file>
+gh api -X PUT repos/vaporsoft-dev/vaporsoft-themes/immutable-releases
 ```
 
 Read the rules back afterwards. Never weaken or switch off one to get something merged, and never try the tag rules out by pushing a tag: one that gets through can't be deleted.
